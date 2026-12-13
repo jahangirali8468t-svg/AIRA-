@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">AIRA AI</string>
+    <string name="sign_in_title">Meet AIRA AI</string>
+    <string name="sign_in_subtitle">Your intelligent multilingual personal assistant for chat, live avatar voice, vision, creative studio, and web search.</string>
+    <string name="sign_in_google_cta">Continue with Google</string>
+    <string name="sign_in_privacy_note">Your conversations, memories, and preferences are securely encrypted and isolated to your account.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_vision">Vision</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_settings">Settings</string>
+    <string name="chat_input_hint">Ask anything in any language…</string>
+    <string name="private_mode_active">Private Mode Active — Not Saved</string>
+    <string name="notification_channel_id">aira_assistant_channel</string>
+    <string name="notification_channel_name">AIRA Assistant Alerts</string>
+    <string name="notification_channel_desc">Reminders and daily AI assistant summaries</string>
+</resources>

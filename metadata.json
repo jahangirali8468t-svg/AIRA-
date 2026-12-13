@@ -1,0 +1,6 @@
+{
+  "name": "AIRA AI",
+  "description": "Futuristic AI Personal Assistant powered by Gemini with streaming chat, bilingual voice assistant, image understanding, AI productivity tools, user-approved memory, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

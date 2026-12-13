@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user personalization, voice, theme, and privacy preferences for AIRA AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning these settings."
+        },
+        "assistantName": {
+          "type": "string",
+          "description": "Custom display name for the AI assistant (1 to 30 characters)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["AUTO", "EN", "HI", "BN", "AS", "UR", "ES", "FR", "DE", "AR", "JA", "BILINGUAL"],
+          "description": "Preferred response and voice language setting."
+        },
+        "selectedVoiceName": {
+          "type": "string",
+          "description": "Optional system TextToSpeech voice identifier."
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS playback speed multiplier (0.5 to 2.0)."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["DARK", "LIGHT", "SYSTEM"],
+          "description": "App visual theme mode."
+        },
+        "memoryEnabled": {
+          "type": "boolean",
+          "description": "Whether approved memories are included in AI context."
+        },
+        "saveHistoryEnabled": {
+          "type": "boolean",
+          "description": "Whether chat conversations are saved to Firestore."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether assistant reminders and daily digest notifications are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "assistantName",
+        "preferredLanguage",
+        "speechRate",
+        "themeMode",
+        "memoryEnabled",
+        "saveHistoryEnabled",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Metadata for an AI chat or voice conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["CHAT", "VOICE", "VISION", "STUDIO", "TOOL", "SEARCH"],
+          "description": "Conversation origin mode."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in the thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest activity."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "mode",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or assistant message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "True if an image attachment accompanied this turn."
+        },
+        "detectedLanguage": {
+          "type": "string",
+          "description": "Optional detected language code (e.g. en, hi)."
+        },
+        "toolTag": {
+          "type": "string",
+          "description": "Optional AI tool identifier if generated from a tool."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was stored."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "text",
+        "hasImage",
+        "createdAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved personal preference or fact stored in assistant memory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Concise user-approved preference or memory text."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "FACT", "GOAL", "LANGUAGE"],
+          "description": "Memory category."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Explicit user approval flag (must be true)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "content",
+        "category",
+        "approved",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserSettings"
+      },
+      "description": "Per-user settings and personalization document."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "User-private AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Ordered chat and voice messages belonging to a user conversation."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": {
+        "$ref": "#/entities/MemoryItem"
+      },
+      "description": "User-approved long-term assistant memory items."
+    }
+  }
+}
