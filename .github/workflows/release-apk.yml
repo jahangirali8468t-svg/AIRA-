@@ -57,11 +57,21 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          set -o pipefail
+          GRADLE_ARGS=":app:assembleDebug --no-daemon --no-configuration-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dorg.gradle.workers.max=2"
           if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
             chmod +x gradlew
-            ./gradlew :app:assembleDebug --no-daemon --stacktrace
+            ./gradlew $GRADLE_ARGS 2>&1 | tee gradle_build.log || {
+              echo "=== CONCISE FAILURE SUMMARY ==="
+              grep -n -E "^e:|FAILURE:|Caused by:|\* What went wrong:" -A 6 gradle_build.log | tail -n 50
+              exit 1
+            }
           else
-            gradle :app:assembleDebug --no-daemon --stacktrace
+            gradle $GRADLE_ARGS 2>&1 | tee gradle_build.log || {
+              echo "=== CONCISE FAILURE SUMMARY ==="
+              grep -n -E "^e:|FAILURE:|Caused by:|\* What went wrong:" -A 6 gradle_build.log | tail -n 50
+              exit 1
+            }
           fi
           cp app/build/outputs/apk/debug/app-debug.apk AIRA-AI-debug.apk
 
